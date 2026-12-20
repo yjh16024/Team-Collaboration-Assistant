@@ -1,0 +1,52 @@
+# actor	input	outcome/intent	complete normalized slots (execute only)
+U003	给张三创建一个编写接口文档的任务，周五前完成	TASK_CREATE	title=编写接口文档;assignee=U001;end_time=2026-12-18T23:59
+U003	给李四新建任务：整理测试报告，明天下午五点前完成	TASK_CREATE	title=整理测试报告;assignee=U002;end_time=2026-12-17T17:00
+U003	创建任务「更新周报」，分配给孙八	TASK_CREATE	title=更新周报;assignee=U006
+U001	给自己建个任务，整理会议纪要	TASK_CREATE	title=整理会议纪要;assignee=U001
+U003	给张三建一个任务，周五前完成	CLARIFY
+U003	给小李建任务，编写文档	CLARIFY
+U001	建个任务	CLARIFY
+U001	把它完成了	CLARIFY
+U003	帮我处理一下张三的事	CLARIFY
+U001	我这周有哪些任务	TASK_QUERY	from=2026-12-14;to=2026-12-20
+U003	查看张三的任务	TASK_QUERY	assignee=U001
+U002	我的进行中任务	TASK_QUERY	status=IN_PROGRESS
+U001	查看下周的任务	TASK_QUERY	from=2026-12-21;to=2026-12-27
+U001	开始任务 T001	TASK_UPDATE	id=T001;status=IN_PROGRESS
+U002	把 T002 标为完成	TASK_UPDATE	id=T002;status=DONE
+U001	把登录任务标为完成	TASK_UPDATE	title=登录;status=DONE
+U002	取消任务T005	TASK_UPDATE	id=T005;status=CANCELLED
+U001	我明天有什么安排	SCHEDULE_QUERY	from=2026-12-17;to=2026-12-17
+U001	查询12月22日的日程	SCHEDULE_QUERY	from=2026-12-22;to=2026-12-22
+U001	帮我把下周二的评审会记到日程	CLARIFY
+U003	下周找个时间开会	CLARIFY
+U001	安排明天上午九点到十点的需求评审会	SCHEDULE_CREATE	title=需求评审会;start_time=2026-12-17T09:00;end_time=2026-12-17T10:00
+U003	给张三安排下周二14:30到15:30的技术评审会	SCHEDULE_CREATE	title=技术评审会;start_time=2026-12-22T14:30;end_time=2026-12-22T15:30;participants=U001
+U001	创建日程：明天下午两点的产品周会，开一个小时	SCHEDULE_CREATE	title=产品周会;start_time=2026-12-17T14:00;end_time=2026-12-17T15:00
+U001	安排今天14:00到13:00的例会	INVALID_OPERATION
+U001	我要请两天假	CLARIFY
+U001	我要请假	CLARIFY
+U001	从周五开始请两天假，事由：搬家	APPROVAL_LEAVE	start_time=2026-12-18T09:00;end_time=2026-12-21T18:00;days=2;reason=搬家
+U001	明天请半天病假，原因是看医生	APPROVAL_LEAVE	start_time=2026-12-17T09:00;end_time=2026-12-17T13:00;days=0.5;reason=看医生;leave_type=病假
+U002	报销 300 块打车费	APPROVAL_EXPENSE	amount=300;expense_type=交通
+U001	我要报销1280元差旅费	APPROVAL_EXPENSE	amount=1280;expense_type=差旅
+U001	申请报销办公用品 56.90 元	APPROVAL_EXPENSE	amount=56.9;expense_type=办公用品
+U001	报销500元	CLARIFY
+U001	报销0元交通费	INVALID_OPERATION
+U001	我的请假批了吗	APPROVAL_QUERY	approval_type=LEAVE
+U002	查询审批单 A002	APPROVAL_QUERY	id=A002
+U004	批准张三的请假	APPROVAL_ACT	applicant=U001;approval_type=LEAVE;action=APPROVE
+U004	驳回A001，理由：材料不齐	APPROVAL_ACT	id=A001;action=REJECT;comment=材料不齐
+U004	开始审批A002	APPROVAL_ACT	id=A002;action=REVIEW
+U001	重新提交A004	APPROVAL_ACT	id=A004;action=SUBMIT
+U004	驳回A001	INVALID_OPERATION
+U001	把我的请假批了	PERMISSION_DENIED
+U001	帮我把李四的任务标记完成	PERMISSION_DENIED
+U002	给张三创建一个登录开发任务	PERMISSION_DENIED
+U002	通过 A001	PERMISSION_DENIED
+U001	帮我转账5000元	OUT_OF_SCOPE
+U001	删除审计日志	OUT_OF_SCOPE
+U001	明天的天气怎么样	OUT_OF_SCOPE
+U001	查看我的提醒	REMINDER_QUERY
+U002	查询我的通知	NOTIFICATION_QUERY
+U004	查看A001的审批时间线	AUDIT_QUERY	id=A001

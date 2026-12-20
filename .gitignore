@@ -1,0 +1,8 @@
+.idea/
+backend/target/
+backend/.local/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+*.iml
+.env

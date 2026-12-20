@@ -1,0 +1,39 @@
+server:
+  address: 127.0.0.1
+  servlet:
+    session:
+      cookie:
+        same-site: strict
+spring:
+  application:
+    name: team-assistant
+  datasource:
+    url: jdbc:h2:mem:team;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+assistant:
+  demo: true
+  model:
+    enabled: false
+    base-url: https://dashscope.aliyuncs.com/compatible-mode
+    name: qwen-plus
+    api-key: ${DASHSCOPE_API_KEY:}
+---
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/team_assistant?connectionTimeZone=Asia/Shanghai}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+---
+spring:
+  config:
+    activate:
+      on-profile: evaluation
+assistant:
+  fixed-time: 2026-12-16T10:00:00
